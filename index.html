@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shreya's Bakery</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff8f5;
+    color: #49302d;
+}
+
+header {
+    background: #f8d5d8;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #9c4258;
+}
+
+nav a {
+    text-decoration: none;
+    color: #693b43;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #e45b80;
+}
+
+.hero {
+    min-height: 520px;
+    background: linear-gradient(
+        rgba(65, 30, 30, 0.25),
+        rgba(65, 30, 30, 0.25)
+    ), url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1600')
+    center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #e87591;
+    color: white;
+    padding: 13px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn:hover {
+    background: #b84e70;
+}
+
+section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+h2 {
+    font-size: 35px;
+    color: #a34c62;
+    margin-bottom: 30px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px #e9c9c9;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 13px;
+}
+
+.card h3 {
+    margin: 15px 0 8px;
+    color: #93445b;
+}
+
+.card p {
+    margin-bottom: 12px;
+}
+
+.price {
+    font-size: 20px;
+    color: #d75c7b;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.about {
+    background: #fde8e8;
+    line-height: 1.8;
+}
+
+.contact {
+    background: #fff1ed;
+}
+
+.contact p {
+    margin: 12px;
+}
+
+footer {
+    background: #9c5364;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+#cart {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 500px;
+    margin: 30px auto 0;
+    box-shadow: 0 3px 12px #e9c9c9;
+}
+
+#cartItems {
+    margin: 15px;
+    line-height: 2;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎂 Shreya's Bakery</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#cart">🛒 Cart</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <h1>Welcome to Shreya's Bakery</h1>
+        <p>Freshly Baked Happiness in Every Bite! ❤️</p>
+        <a href="#menu" class="btn">Explore Our Menu</a>
+    </div>
+</section>
+
+<section id="menu">
+    <h2>Our Delicious Menu 🍰</h2>
+
+    <div class="products">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500" alt="Chocolate cake">
+            <h3>Chocolate Cake</h3>
+            <p>Rich and creamy chocolate cake.</p>
+            <div class="price">₹599</div>
+            <button class="btn" onclick="addCart('Chocolate Cake',599)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=500" alt="Cupcakes">
+            <h3>Strawberry Cupcakes</h3>
+            <p>Sweet and fluffy strawberry cupcakes.</p>
+            <div class="price">₹199</div>
+            <button class="btn" onclick="addCart('Strawberry Cupcakes',199)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500" alt="Croissant">
+            <h3>Fresh Croissants</h3>
+            <p>Buttery and crispy French croissants.</p>
+            <div class="price">₹120</div>
+            <button class="btn" onclick="addCart('Fresh Croissants',120)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500" alt="Cookies">
+            <h3>Chocolate Cookies</h3>
+            <p>Crunchy cookies with chocolate chips.</p>
+            <div class="price">₹149</div>
+            <button class="btn" onclick="addCart('Chocolate Cookies',149)">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2>About Shreya's Bakery 💕</h2>
+    <p>
+        Welcome to Shreya's Bakery, where every dessert is
+        made with love and happiness!
+        We believe in fresh ingredients, beautiful designs
+        and unforgettable flavours.
+        Our mission is to make every celebration sweeter.
+    </p>
+</section>
+
+<section id="cart">
+    <h2>Your Shopping Cart 🛒</h2>
+    <div id="cartItems">Your cart is empty.</div>
+    <h3>Total: ₹<span id="total">0</span></h3>
+    <br>
+    <button class="btn" onclick="checkout()">Place Order</button>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Contact Us 📞</h2>
+    <p>📧 Email: shreyabakery@example.com</p>
+    <p>📍 Location: Your City, India</p>
+    <p>📱 Instagram: @shreyasbakery</p>
+</section>
+
+<footer>
+    <p>© 2026 Shreya's Bakery | Made with ❤️ by Shreya Gond</p>
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addCart(name, price) {
+    cart.push({name, price});
+    total += price;
+    updateCart();
+    alert(name + " added to cart!");
+}
+
+function updateCart() {
+    let items = document.getElementById("cartItems");
+
+    items.innerHTML = cart.map((item, index) =>
+        `<div>${item.name} - ₹${item.price}
+        <button onclick="removeItem(${index})">❌</button></div>`
+    ).join("");
+
+    document.getElementById("total").innerText = total;
+}
+
+function removeItem(index) {
+    total -= cart[index].price;
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function checkout() {
+    if(cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    let message = "Hello Shreya's Bakery! I want to order:%0A";
+    cart.forEach(item => {
+        message += item.name + " - Rs." + item.price + "%0A";
+    });
+
+    message += "Total: Rs." + total;
+
+    alert("Your order is ready! Connect a WhatsApp number to enable online ordering.");
+}
+</script>
+
+</body>
+</html>
